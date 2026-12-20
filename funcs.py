@@ -11,6 +11,11 @@ import asyncio
 
 import socket
 
+import gql.client
+async def _skip_fetch_schema(self): pass
+
+gql.client.AsyncClientSession.fetch_schema = _skip_fetch_schema
+
 # --- IPv4-ONLY PATCH START ---
 orig_getaddrinfo = socket.getaddrinfo
 
@@ -98,5 +103,11 @@ def get_tibber():
         return cons
 
     except Exception as e:
+
+        import traceback
+
+        traceback.print_exc()
+
         print(f"Kritischer Fehler in get_tibber: {e}")
+
         return 0
